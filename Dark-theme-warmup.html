@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warm-ups | Brain Boost Corner</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #76b7e9;
+      color: #255697;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2563eb;
+      margin-bottom: 10px;
+    }
+
+    .section {
+      background-color: #dbeafe;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 600px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    .section h2 {
+      color: #3c69e4;
+      margin-bottom: 10px;
+    }
+
+    .question {
+      margin-bottom: 15px;
+    }
+
+    .question label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .question input {
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #60a5fa;
+      border-radius: 6px;
+    }
+
+    .btn {
+      background-color: #3b82f6;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background-color: #4d83f8;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #173d6f;
+    }
+    a{
+      background-color: #348a3d;
+      color: white;
+      width: 70px;
+      height: 40px;
+      padding: 10px;
+      text-align: center;
+      text-decoration: none;
+        margin: left;
+    }
+        .back {
+      display: inline-block;
+      margin: 10px 20px;
+      padding: 12px 24px;
+      text-decoration: none;
+      font-size: 24px;
+      color: #ffffff;
+      background-color: #bfa92a;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+      width: 60px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠 Warm-ups: Brain Boost Corner</h1>
+
+  <div class="section"><h2>📐 Math</h2>
+    <div class="question">
+      <label>What is 15 × 6?</label>
+      <input type="text" id="q1" />
+      <button class="btn" onclick="checkAnswer('q1', '90')">Check</button>
+      <div class="result" id="r1"></div>
+    </div>
+  </div>
+
+  <div class="section"><h2>📚 English</h2>
+    <div class="question">
+      <label>Choose the correct sentence: “The group of students ___ excited.”</label>
+      <input type="text" id="q2" />
+      <button class="btn" onclick="checkAnswer('q2', 'is')">Check</button>
+      <div class="result" id="r2"></div>
+    </div>
+  </div>
+
+  <div class="section"><h2>🔬 Science</h2>
+    <div class="question">
+      <label>Which planet is known for its rings?</label>
+      <input type="text" id="q3" />
+      <button class="btn" onclick="checkAnswer('q3', 'saturn')">Check</button>
+      <div class="result" id="r3"></div>
+    </div>
+  </div>
+
+  <div class="section"><h2>🌍 Social Science</h2>
+    <div class="question">
+      <label>Who wrote the Indian national anthem?</label>
+      <input type="text" id="q4" />
+      <button class="btn" onclick="checkAnswer('q4', 'rabindranath tagore')">Check</button>
+      <div class="result" id="r4"></div>
+    </div>
+  </div>
+
+  <div class="section"><h2>📐 Math</h2>
+    <div class="question">
+      <label>What is the square root of 49?</label>
+      <input type="text" id="q5" />
+      <button class="btn" onclick="checkAnswer('q5', '7')">Check</button>
+      <div class="result" id="r5"></div>
+    </div>
+  </div>
+
+  <div class="section"><h2>📚 English</h2>
+    <div class="question">
+      <label>Which sentence is correctly punctuated? “___ go to the park.”</label>
+      <input type="text" id="q6" />
+      <button class="btn" onclick="checkAnswer('q6', 'let`s')">Check</button>
+      <div class="result" id="r6"></div>
+    </div>
+  </div>
+
+  <div class="section"><h2>🔬 Science</h2>
+    <div class="question">
+      <label>Which gas do plants absorb from the atmosphere?</label>
+      <input type="text" id="q7" />
+      <button class="btn" onclick="checkAnswer('q7', 'carbon dioxide')">Check</button>
+      <div class="result" id="r7"></div>
+    </div>
+  </div>
+
+  <div class="section"><h2>🌍 Social Science</h2>
+    <div class="question">
+      <label>Who was the first Prime Minister of India?</label>
+      <input type="text" id="q8" />
+      <button class="btn" onclick="checkAnswer('q8', 'jawaharlal nehru')">Check</button>
+      <div class="result" id="r8"></div>
+    </div>
+  </div>
+
+  <div class="section"><h2>📐 Math</h2>
+    <div class="question">
+      <label>What is 100 ÷ 4?</label>
+      <input type="text" id="q9" />
+      <button class="btn" onclick="checkAnswer('q9', '25')">Check</button>
+      <div class="result" id="r9"></div>
+    </div>
+  </div>
+
+  <div class="section"><h2>📚 English</h2>
+    <div class="question">
+      <label>Which word is a synonym of “happy”?</label>
+      <input type="text" id="q10" />
+      <button class="btn" onclick="checkAnswer('q10', 'joyful')">Check</button>
+      <div class="result" id="r10"></div>
+    </div>
+  </div>
+   <a href="index.html" class="back">back</a>
+  <a href="Warm-up.html">Green theme</a>
+  <script>
+    function checkAnswer(inputId, correctAnswer) {
+      const userInput = document.getElementById(inputId).value.trim().toLowerCase();
+      const resultId = 'r' + inputId.slice(1);
+      const resultDiv = document.getElementById(resultId);
+
+      if (userInput === correctAnswer.toLowerCase()) {
+        resultDiv.textContent = "✅ Correct!";
+      } else {
+        resultDiv.textContent = "❌ Try again!";
+      }
+    }
+  </script>
+</body>
+</html>

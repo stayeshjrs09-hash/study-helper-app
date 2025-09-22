@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue Calendar</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #8bbadd;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calendar {
+      background-color: #bbdefb;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #90caf9;
+      padding: 20px;
+      width: 350px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #0d47a1;
+    }
+
+    .header button {
+      background-color: #42a5f5;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .header button:hover {
+      background-color: #1e88e5;
+    }
+
+    .weekdays, .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      margin-top: 10px;
+    }
+
+    .weekdays div {
+      text-align: center;
+      font-weight: bold;
+      color: #1565c0;
+    }
+
+    .days div {
+      text-align: center;
+      padding: 10px;
+      margin: 2px;
+      border-radius: 5px;
+      background-color: #e3f2fd;
+      color: #0d47a1;
+    }
+
+    .days div.today {
+      background-color: #1e88e5;
+      color: white;
+      font-weight: bold;
+    }
+    .back {
+  display: inline-block;
+  margin: 10px 20px;
+  padding: 12px 24px;
+  text-decoration: none;
+  font-size: 24px;
+  color: #ffffff;
+  background-color: #1e40af;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+  width: 100px;
+}
+    .theme{
+      background-color: #348a3d;
+      color: white;
+      width: 90px;
+      height: 40px;
+      padding: 10px;
+      text-align: center;
+      text-decoration: none;
+        margin: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="calendar">
+    <div class="header">
+      <button id="prev">&#8592;</button>
+      <h2 id="month-year"></h2>
+      <button id="next">&#8594;</button>
+    </div>
+    <div class="weekdays">
+      <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+    </div>
+    <div class="days" id="days"></div>
+  </div>
+          <a href="index.html" class="back">back</a>
+                <a href="Calender.html" class="theme">Green theme</a>
+
+  <script>
+    const daysContainer = document.getElementById("days");
+    const monthYear = document.getElementById("month-year");
+    const prevBtn = document.getElementById("prev");
+    const nextBtn = document.getElementById("next");
+
+    let currentDate = new Date();
+
+    function renderCalendar(date) {
+      const year = date.getFullYear();
+      const month = date.getMonth();
+      const firstDay = new Date(year, month, 1).getDay();
+      const lastDate = new Date(year, month + 1, 0).getDate();
+
+      monthYear.textContent = `${date.toLocaleString("default", { month: "long" })} ${year}`;
+      daysContainer.innerHTML = "";
+
+      for (let i = 0; i < firstDay; i++) {
+        daysContainer.innerHTML += `<div></div>`;
+      }
+
+      for (let day = 1; day <= lastDate; day++) {
+        const today = new Date();
+        const isToday =
+          day === today.getDate() &&
+          month === today.getMonth() &&
+          year === today.getFullYear();
+
+        daysContainer.innerHTML += `<div class="${isToday ? 'today' : ''}">${day}</div>`;
+      }
+    }
+
+    prevBtn.addEventListener("click", () => {
+      currentDate.setMonth(currentDate.getMonth() - 1);
+      renderCalendar(currentDate);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentDate.setMonth(currentDate.getMonth() + 1);
+      renderCalendar(currentDate);
+    });
+
+    renderCalendar(currentDate);
+  </script>
+</body>
+</html>

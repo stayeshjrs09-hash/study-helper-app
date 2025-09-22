@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <h1>⏰⏰Study-Timer⏰⏰</h1>
+  <style>
+    body {
+      background-color: rgb(168, 211, 136);
+      font-family: 'Arial Black', sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 70px;
+      color: darkolivegreen;
+      text-align: center;
+    }
+
+    #timer {
+      font-size: 70px;
+      color: rgb(98, 170, 35);
+      margin: 20px;
+      border: 5px solid rgb(77, 177, 127);
+      padding: 10px;
+      border-radius: 20px;
+      margin: auto;
+    }
+
+    input, button {
+      font-size: 24px;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 10px;
+      border: 2px solid rgb(105, 196, 105);
+      margin: auto;
+    }
+
+    button {
+      background-color: rgb(108, 195, 108);
+      color: rgb(222, 222, 26);
+      cursor: pointer;
+      margin: auto;
+    }
+
+    img {
+      height: 200px;
+      width: 200px;
+      margin: auto;
+    }
+
+    .back {
+      display: inline-block;
+      margin: 10px 20px;
+      padding: 12px 24px;
+      text-decoration: none;
+      font-size: 24px;
+      color: #ffffff;
+      background-color: #bfa92a;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+      width: 100px;
+    }
+        a{
+      background-color: #74aadd;
+      color: white;
+      width: 100px;
+      height: 80px;
+      padding: 10px;
+      text-align: center;
+      text-decoration: none;
+
+    }
+  </style>
+</head>
+<body>
+  <input type="number" id="inputTime" placeholder="Enter seconds">
+  <button onclick="startTimer()">Start</button>
+  <div id="timer">Ready</div>
+  <img src="green.jpg" alt=":/">
+  <a href="index.html" class="back">back</a>
+    <a href="dark-theme-timer.html">Blue theme</a>
+
+  <script>
+    let countdownInterval;
+
+    function startTimer() {
+      clearInterval(countdownInterval);
+      let timeLeft = parseInt(document.getElementById('inputTime').value);
+
+      if (isNaN(timeLeft) || timeLeft < 0) {
+        document.getElementById('timer').textContent = "Invalid!";
+        return;
+      }
+
+      const now = Date.now();
+      localStorage.setItem("study_timer_start", now);
+      localStorage.setItem("study_timer_duration", timeLeft);
+
+      document.getElementById('timer').textContent = timeLeft;
+
+      countdownInterval = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - now) / 1000);
+        const remaining = timeLeft - elapsed;
+
+        if (remaining >= 0) {
+          document.getElementById('timer').textContent = remaining;
+        } else {
+          clearInterval(countdownInterval);
+          document.getElementById('timer').textContent = "Time's up!";
+          localStorage.removeItem("study_timer_start");
+          localStorage.removeItem("study_timer_duration");
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

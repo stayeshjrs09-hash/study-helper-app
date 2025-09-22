@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <nav>
+        <a href="study-timer.html" class="nav">Study-Timer</a>
+        <a href="To-Do List.html" class="nav">To-Do List</a>
+        <a href="Calender.html" class="nav">Calender</a>
+        <a href="Quotes.html" class="nav">Quotes</a>
+        <a href="Warm-up.html" class="nav">Warm-Up</a>
+    </nav>
+    <h1>📚📚Study-Helper📚📚</h1>
+    <h2>Time is ticking........</h2>
+  <style>
+body {
+    background-color: #a3bff2;
+}
+#clock {
+    font-size: 120px;
+    font-family: 'Courier New', monospace;
+    color: #294e9c; 
+    text-align: center;
+    margin-top: 20%;
+}
+  nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+
+  .nav {
+    background-color: #2a569c;
+    color: rgba(241, 242, 245, 0.749);
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    text-decoration: none;
+    font-size: 30px;
+    border-radius: 10px;
+    width: 200px;
+    padding: 7px ;
+    transition: transform 0.2s ease;
+    height: 70px;
+  }
+
+  .nav:hover {
+    transform: scale(1.05);
+  }
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 80px;
+    color: #3f5eb5; 
+    margin: 40px 0;
+    text-align: center;
+}
+h2 {
+    color: #2e4a8a;
+    font-size: 20px;
+    text-align: center;
+}
+    a{
+      background-color: #348a3d;
+      color: white;
+      width: 100px;
+      height: 80px;
+      padding: 10px;
+      text-align: center;
+      text-decoration: none;
+
+    }
+  </style>
+</head>
+<body>
+  <div id="clock"></div>
+  <a href="index.html">Green theme</a>
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+    }
+
+    setInterval(updateClock, 1000); 
+    updateClock(); 
+  </script>
+</body>
+</html>
